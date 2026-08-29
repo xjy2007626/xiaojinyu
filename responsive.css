@@ -1,0 +1,27 @@
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .projects-layout{grid-template-columns:1fr;gap:16px}
+  .projects-head{text-align:center;align-items:center}
+  .gallery-layout{grid-template-columns:1fr;gap:16px}
+  .gallery-head{text-align:center;align-items:center}
+  .gallery-columns{justify-content:center}
+  .contact-layout{grid-template-columns:1fr;gap:16px;overflow-y:auto}
+  .hero-404{font-size:34vw}
+}
+@media (max-width:720px){
+  .topbar{padding:14px 16px}
+  .top-nav a{padding:6px 12px;font-size:12px}
+  .lang-btn{right:16px;top:14px}
+  .hero-404{font-size:40vw}
+
+  .photo-col{width:40vw}
+  .lb-prev{left:12px}
+  .lb-next{right:12px}
+}
+@media (max-width:480px){
+  .hero-title{font-size:40px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

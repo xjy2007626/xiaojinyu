@@ -1,0 +1,38 @@
+.lang-btn{right:12px;top:15px;height:40px;padding:0 14px;font-size:13px}
+  .music-btn{right:140px;top:15px;width:40px;height:40px;font-size:18px}
+  .mode-btn{right:96px;top:15px;width:36px;height:36px;font-size:16px}
+  .volume-wrap{right:108px}
+
+  /* —— 项目：流式居中 —— */
+  .slide-projects{padding:0}
+  .bg-video{display:block!important;visibility:visible!important;opacity:1!important;object-position:center center;filter:contrast(1.1) saturate(1.08) brightness(.82)}
+  .projects-layout{padding-left:0;height:100%;flex-direction:column;justify-content:flex-start;gap:14px;padding:74px 16px 12px}
+  .projects-head{position:static;align-items:center;text-align:center;gap:6px}
+  .projects-grid{width:min(88vw,320px);max-height:calc(100vh - 185px);flex-shrink:0;align-self:center;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .project-card,.project-card-game{width:100%}
+  .project-card-game .game-thumb{height:128px}
+
+  /* —— 经历：标题流式 + 跑马灯卡片缩窄 —— */
+  .slide-experience{padding:74px 14px 18px;justify-content:flex-start}
+  .slide-experience .slide-inner{position:relative;z-index:2;width:100%;height:auto;gap:6px;align-items:center}
+  .slide-experience .section-label{position:static;top:auto;right:auto}
+  .slide-experience .section-title{position:static;top:auto;right:auto;text-align:center;margin-top:2px}
+  .exp-marquee-wrap{position:relative;left:auto;right:auto;bottom:auto;z-index:2;width:100%;height:calc(100vh - 160px);margin-top:12px;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;-webkit-overflow-scrolling:touch}
+  .exp-marquee{width:100%;display:grid;gap:12px;animation:none;padding:2px 2px 18px}
+  .exp-card{min-width:0;width:100%;min-height:0;padding:14px 16px;background:rgba(255,255,255,.78)}
+  .exp-card[aria-hidden="true"]{display:none}
+
+  /* —— 相册：双列自动滚动，和电脑版一致 —— */
+  .slide-gallery{padding:0}
+  .gallery-layout{justify-content:center;flex-direction:column;gap:8px;padding:74px 14px 16px;width:100%;height:100%}
+  .gallery-head{position:static;align-items:center;text-align:center;gap:6px}
+  .gallery-columns{width:100%;height:min(56vh,420px);overflow:hidden;justify-content:center;gap:12px;margin-top:0}
+  .photo-col{width:calc(50% - 6px);height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+  .photo-item{width:100%;aspect-ratio:1/1}
+  .photo-item img{width:100%;height:100%;object-fit:cover}
+
+  /* —— 联系：流式纵向可滚动 —— */
+  .slide-contact{padding:0}
+  .contact-layout{position:static;transform:none;left:auto;top:auto;width:100%;height:100%;padding:74px 16px 24px;overflow-y:auto;align-items:stretch}
+  .contact-left{width:100%}
+  .resume-card{grid-template-columns:1fr 96px;max-height:none;overflow:visible}

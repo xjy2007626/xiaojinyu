@@ -1,0 +1,38 @@
+/* 经历：标题移右上 */
+.slide-experience .slide-inner{justify-content:center}
+.exp-marquee-wrap{position:absolute;left:0;right:0;bottom:56px;height:120px;overflow:hidden;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.exp-marquee{display:flex;gap:16px;width:max-content;animation:expScroll 30s linear infinite}
+.exp-card{min-width:480px;min-height:128px;border-radius:16px;background:var(--c-panel);backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--c-stroke);box-shadow:var(--c-shadow);flex-shrink:0;display:flex;flex-direction:column;gap:10px;padding:18px 22px;text-align:left;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.exp-card:hover,.exp-card:focus-visible{transform:translateY(-4px) scale(1.015);box-shadow:var(--c-shadow-lg);border-color:rgba(14,165,233,.38);outline:none}
+.exp-card .exp-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.exp-card .exp-time{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0ea5e9,#06b6d4);padding:3px 11px;border-radius:999px;letter-spacing:.04em}
+.exp-card .exp-title{font-size:16px;font-weight:800;color:var(--c-text);line-height:1.3}
+.exp-card .exp-desc{font-size:13px;color:var(--c-text3);margin:0}
+.exp-card .exp-tags{display:flex;flex-wrap:wrap;gap:8px}
+.exp-card .exp-tag{font-size:12px;font-weight:600;color:var(--c-accent);padding:4px 12px;background:rgba(14,165,233,.12);border-radius:999px}
+@keyframes expScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.slide-experience .section-label{position:absolute;top:112px;right:clamp(20px,4vw,48px);z-index:2}
+.slide-experience .section-title{position:absolute;top:154px;right:clamp(20px,4vw,48px);z-index:2;text-align:right}
+.experience-dialog{width:min(90vw,620px);border:1px solid var(--c-stroke);border-radius:24px;padding:30px;background:rgba(255,255,255,.94);backdrop-filter:blur(24px);box-shadow:0 36px 100px rgba(15,23,42,.32);color:var(--c-text)}
+.experience-dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(10px)}
+.experience-dialog-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;font-size:22px;color:var(--c-text3);background:rgba(15,23,42,.06)}
+.experience-dialog h3{margin:16px 42px 10px 0;font-size:clamp(22px,4vw,30px);line-height:1.25}
+.experience-dialog p{margin:0 0 18px;color:var(--c-text3);line-height:1.75}
+.experience-dialog .exp-tags{display:flex;flex-wrap:wrap;gap:8px}
+    /* ===== 狐狸互动（首页 hero） ===== */
+    .fox-stage{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden;background:transparent;z-index:0}
+    .fox-stage canvas{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
+    .fox-stage .fox-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;color:rgba(213,233,247,.6);text-shadow:0 1px 4px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none}
+    /* hero slide：狐狸全屏铺满作背景，文字叠在上面并沉到底部 */
+    .slide-hero{position:relative;justify-content:flex-end;padding:0}
+    .slide-hero .slide-inner{position:absolute;left:32px;bottom:44px;z-index:2;align-items:flex-start;text-align:left;width:auto;max-width:560px}
+    /* ===== 模块动态视频背景（项目 / 经历） ===== */
+    .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0;pointer-events:none;filter:contrast(1.08) saturate(1.08) brightness(.94);transform:translateZ(0) scale(1.002);backface-visibility:hidden}
+    .slide-projects::after,.slide-experience::after,.slide-gallery::after,.slide-contact::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(15,23,42,.04))}
+    .slide-projects>*:not(.bg-video),.slide-experience>*:not(.bg-video),.slide-gallery>*:not(.bg-video),.slide-contact>*:not(.bg-video){z-index:1}
+    .slide-projects .projects-head,
+    .slide-projects .projects-cards{position:absolute}
+    /* ==========================================
+       ===== 移动端适配（改由 JS 控制，按设备/手动切换）
+       放在独立 <style id="mobileCss"> 中，桌面端默认不加载
+       ========================================== */
