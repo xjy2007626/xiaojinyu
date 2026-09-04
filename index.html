@@ -7,6 +7,7 @@
 <meta name="author" content="肖金宇">
 <meta name="theme-color" content="#e0f2fe">
 <title>XJY · 主页</title>
+<link rel="preload" as="image" href="frames_clean/f_001.jpg" fetchpriority="high">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="responsive.css">
@@ -56,6 +57,20 @@
 </header>
 <audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
 
+<!-- 手机竖屏引导：可跳过，避免不支持锁定方向的浏览器被阻挡 -->
+<aside class="orientation-guide" id="orientationGuide" aria-labelledby="orientationTitle" aria-hidden="true">
+  <div class="orientation-card">
+    <span class="rotate-phone" aria-hidden="true">▯</span>
+    <p class="orientation-kicker">16:9 FULL EXPERIENCE</p>
+    <h2 id="orientationTitle" data-en="Rotate your phone for the complete experience">请横屏浏览，体验完整动态页面</h2>
+    <p data-en="The fox, dynamic backgrounds and complete layouts are designed for landscape viewing.">横屏可完整观看互动狐狸、动态背景和左右分栏布局。</p>
+    <div class="orientation-actions">
+      <button id="orientationFullscreen" class="orientation-primary" type="button" data-en="Landscape full screen">横屏全屏体验</button>
+      <button id="orientationContinue" type="button" data-en="Continue in portrait">继续竖屏浏览</button>
+    </div>
+  </div>
+</aside>
+
 <!-- Slides -->
 <div class="slides-wrap" id="slidesWrap">
   <div class="slides-track" id="slidesTrack">
@@ -65,6 +80,11 @@
       <div class="fox-stage" aria-label="互动狐狸">
         <canvas id="fox-c" width="1280" height="720"></canvas>
         <div class="fox-hint">移动鼠标 · 它会转头看你</div>
+        <div class="fox-guide" id="foxGuide" aria-live="polite">
+          <span class="fox-guide-kicker">INTERACTIVE FOX</span>
+          <strong id="foxGuideText" data-en="Move your mouse or swipe — let the fox follow you">移动鼠标或滑动手指 · 让狐狸看向你</strong>
+          <button id="foxGuideSkip" type="button" data-en="Skip and explore">跳过，继续浏览</button>
+        </div>
       </div>
       <div class="slide-inner">
         <h1 class="hero-title" data-en="Welcome to XJY's homepage">欢迎进入 XJY 的主页</h1>
@@ -139,7 +159,7 @@
         <div class="gallery-head">
           <span class="section-label"><span class="section-label-dot"></span><span data-en="Gallery">Gallery</span></span>
           <h2 class="section-title" data-en="Photos">照片</h2>
-          <p class="section-sub" data-en="Hover to speed up · Double-click to pause or resume">悬停加速 · 双击暂停或继续</p>
+          <p class="section-sub" data-en="Hover or hold to speed up · Tap to pause · Double-click to enlarge">悬停或长按加速 · 轻点暂停 · 双击放大</p>
         </div>
         <div class="gallery-columns">
           <div class="photo-col">
@@ -238,6 +258,27 @@
   <p id="experienceDialogDesc"></p>
   <div class="exp-tags" id="experienceDialogTags"></div>
 </dialog>
+
+<!-- 相册大图查看 -->
+<dialog class="photo-viewer" id="photoViewer" aria-labelledby="photoViewerTitle">
+  <button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="关闭大图">×</button>
+  <button class="photo-viewer-nav photo-viewer-prev" id="photoViewerPrev" type="button" aria-label="上一张">‹</button>
+  <figure>
+    <div class="photo-viewer-stage" id="photoViewerStage">
+      <img id="photoViewerImage" src="" alt="">
+    </div>
+    <figcaption id="photoViewerTitle"></figcaption>
+  </figure>
+  <button class="photo-viewer-nav photo-viewer-next" id="photoViewerNext" type="button" aria-label="下一张">›</button>
+</dialog>
+
+<nav class="mobile-dock" id="mobileDock" aria-label="手机端页面导航">
+  <button type="button" data-go="0">首页</button>
+  <button type="button" data-go="1">项目</button>
+  <button type="button" data-go="2">经历</button>
+  <button type="button" data-go="3">相册</button>
+  <button type="button" data-go="4">联系</button>
+</nav>
 
 
 

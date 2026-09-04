@@ -23,6 +23,40 @@
     .fox-stage{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden;background:transparent;z-index:0}
     .fox-stage canvas{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
     .fox-stage .fox-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;color:rgba(213,233,247,.6);text-shadow:0 1px 4px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none}
+    .fox-guide{position:absolute;left:50%;top:18%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:7px;width:min(88vw,430px);padding:17px 22px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(7,26,43,.58);backdrop-filter:blur(12px);color:#fff;box-shadow:0 18px 55px rgba(2,12,27,.24);opacity:0;visibility:hidden;transform:translate(-50%,-10px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;text-align:center;pointer-events:none}
+    .fox-guide.is-active{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;pointer-events:auto;animation:foxGuidePulse 1.8s ease-in-out infinite}
+    .fox-guide.is-complete{animation:none;background:rgba(5,90,72,.68)}
+    .fox-guide-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:#7dd3fc}
+    .fox-guide strong{font-size:15px;letter-spacing:.04em}
+    .fox-guide button{padding:4px 11px;border-radius:999px;color:rgba(255,255,255,.75);font-size:11px;border:1px solid rgba(255,255,255,.22)}
+    .fox-guide button:hover{color:#fff;background:rgba(255,255,255,.12)}
+    @keyframes foxGuidePulse{0%,100%{box-shadow:0 18px 55px rgba(2,12,27,.24),0 0 0 0 rgba(56,189,248,.2)}50%{box-shadow:0 18px 55px rgba(2,12,27,.24),0 0 0 14px rgba(56,189,248,0)}}
+
+    /* ===== 横屏引导与移动导航 ===== */
+    .orientation-guide{display:none;position:fixed;inset:0;z-index:10020;place-items:center;padding:22px;background:rgba(2,10,22,.78);backdrop-filter:blur(18px);color:#fff}
+    .orientation-guide.is-visible{display:grid}
+    .orientation-card{width:min(92vw,480px);padding:28px 24px;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:linear-gradient(145deg,rgba(10,31,51,.94),rgba(15,23,42,.88));box-shadow:0 28px 80px rgba(0,0,0,.4);text-align:center}
+    .rotate-phone{display:inline-grid;place-items:center;width:68px;height:46px;margin-bottom:14px;border:3px solid #7dd3fc;border-radius:10px;font-size:35px;line-height:1;transform:rotate(90deg);animation:rotatePhone 1.8s ease-in-out infinite}
+    .orientation-kicker{margin:0 0 7px;color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:.18em}
+    .orientation-card h2{margin:0;font-size:22px;line-height:1.35}
+    .orientation-card>p:not(.orientation-kicker){margin:10px auto 20px;color:rgba(255,255,255,.72);font-size:15px;line-height:1.65}
+    .orientation-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .orientation-actions button{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;color:#fff;background:rgba(255,255,255,.08);font-weight:700}
+    .orientation-actions .orientation-primary{border-color:transparent;color:#082f49;background:linear-gradient(135deg,#7dd3fc,#38bdf8)}
+    @keyframes rotatePhone{0%,100%{transform:rotate(90deg) scale(.96)}50%{transform:rotate(0deg) scale(1)}}
+    .mobile-dock{display:none}
+
+    /* ===== 相册大图查看 ===== */
+    .photo-viewer{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:rgba(2,8,18,.94);color:#fff;overflow:hidden}
+    .photo-viewer::backdrop{background:rgba(2,8,18,.88);backdrop-filter:blur(10px)}
+    .photo-viewer[open]{display:grid;grid-template-columns:72px 1fr 72px;align-items:center}
+    .photo-viewer figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;margin:0;padding:38px 0 22px;min-width:0}
+    .photo-viewer-stage{display:grid;place-items:center;width:100%;height:calc(100dvh - 92px);overflow:hidden;touch-action:none}
+    .photo-viewer img{display:block;max-width:92%;max-height:92%;object-fit:contain;transform:translate3d(0,0,0) scale(1);transform-origin:center;transition:transform .18s ease;user-select:none;-webkit-user-drag:none}
+    .photo-viewer figcaption{min-height:24px;font-size:15px;color:rgba(255,255,255,.82);text-align:center}
+    .photo-viewer-close,.photo-viewer-nav{position:relative;z-index:2;color:#fff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+    .photo-viewer-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;font-size:28px}
+    .photo-viewer-nav{width:46px;height:64px;margin:auto;border-radius:16px;font-size:42px;line-height:1}
     /* hero slide：狐狸全屏铺满作背景，文字叠在上面并沉到底部 */
     .slide-hero{position:relative;justify-content:flex-end;padding:0}
     .slide-hero .slide-inner{position:absolute;left:32px;bottom:44px;z-index:2;align-items:flex-start;text-align:left;width:auto;max-width:560px}

@@ -5,14 +5,18 @@
 
   const ctx = canvas.getContext('2d');
   const TOTAL = 121;
-  const WIDTH = 1280;
-  const HEIGHT = 720;
+  const lightweightCanvas = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const WIDTH = lightweightCanvas ? 960 : 1280;
+  const HEIGHT = lightweightCanvas ? 540 : 720;
   const EASE = 0.055;
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
   const frames = new Array(TOTAL);
   let currentFrame = 0;
   let targetFrame = 0;
   let nextToLoad = 1;
   let loadingStarted = false;
+  let lastDrawnFrame = -1;
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const framePath = index => `frames_clean/f_${String(index + 1).padStart(3, '0')}.jpg`;
@@ -24,13 +28,14 @@
     }
     const image = new Image();
     image.decoding = 'async';
+    if (index === 0) image.fetchPriority = 'high';
     image.onload = image.onerror = () => onDone?.();
     image.src = framePath(index);
     frames[index] = image;
   }
 
   function loadNextBatch() {
-    const batchEnd = Math.min(nextToLoad + 11, TOTAL);
+    const batchEnd = Math.min(nextToLoad + 6, TOTAL);
     let remaining = batchEnd - nextToLoad;
     if (!remaining) return;
     const batchDone = () => {
@@ -38,8 +43,8 @@
       if (remaining > 0) return;
       nextToLoad = batchEnd;
       if (nextToLoad < TOTAL) {
-        const schedule = window.requestIdleCallback || (callback => setTimeout(callback, 80));
-        schedule(loadNextBatch);
+        const schedule = window.requestIdleCallback || (callback => setTimeout(callback, 120));
+        schedule(loadNextBatch, { timeout: 800 });
       }
     };
     for (let index = nextToLoad; index < batchEnd; index += 1) loadFrame(index, batchDone);
@@ -48,7 +53,11 @@
   function startLoading() {
     if (loadingStarted) return;
     loadingStarted = true;
-    loadNextBatch();
+    // 先让入场动画和音乐稳定，再在浏览器空闲时间加载其余帧。
+    setTimeout(() => {
+      const schedule = window.requestIdleCallback || (callback => setTimeout(callback, 120));
+      schedule(loadNextBatch, { timeout: 1000 });
+    }, 950);
   }
 
   function pointAt(clientX, clientY) {
@@ -62,15 +71,17 @@
   function draw() {
     const difference = ((targetFrame - currentFrame + TOTAL * 1.5) % TOTAL) - TOTAL / 2;
     currentFrame = (currentFrame + difference * EASE + TOTAL) % TOTAL;
-    const image = frames[Math.round(currentFrame) % TOTAL];
-    if (image?.complete && image.naturalWidth) {
+    const frameIndex = Math.round(currentFrame) % TOTAL;
+    const image = frames[frameIndex];
+    if (frameIndex !== lastDrawnFrame && image?.complete && image.naturalWidth) {
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
       ctx.drawImage(image, 0, 0, WIDTH, HEIGHT);
+      lastDrawnFrame = frameIndex;
     }
     requestAnimationFrame(draw);
   }
 
-  loadFrame(0);
+  loadFrame(0, () => { lastDrawnFrame = -1; });
   window.addEventListener('xjy:entered', startLoading, { once: true });
   window.addEventListener('mousemove', event => pointAt(event.clientX, event.clientY));
   window.addEventListener('touchstart', event => pointAt(event.touches[0].clientX, event.touches[0].clientY), { passive: true });
